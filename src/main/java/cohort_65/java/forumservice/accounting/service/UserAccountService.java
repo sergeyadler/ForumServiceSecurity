@@ -1,5 +1,6 @@
 package cohort_65.java.forumservice.accounting.service;
 
+import cohort_65.java.forumservice.accounting.dto.PasswordUpdateDto;
 import cohort_65.java.forumservice.accounting.dto.UserDto;
 import cohort_65.java.forumservice.accounting.dto.UserRegisterDto;
 import cohort_65.java.forumservice.accounting.dto.UserUpdateDto;
@@ -14,4 +15,7 @@ public interface UserAccountService {
     UserDto updateUserByLogin(String login, UserUpdateDto userUpdateDto);
 
     UserDto changeRoleForUser(String login, String role, boolean isAddRole);
+
+    UserDto updatePassword(String login, PasswordUpdateDto passwordUpdateDto);
+
 }

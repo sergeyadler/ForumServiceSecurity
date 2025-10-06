@@ -19,6 +19,7 @@ public class UserAccount {
     String firstName;
     @Setter
     String lastName;
+    @Setter
     Set<Role> roles;
 
     public UserAccount() {
@@ -41,4 +42,6 @@ public class UserAccount {
     public boolean removeRole(String role) {
         return roles.remove(Role.valueOf(role.toUpperCase()));
     }
+
+
 }

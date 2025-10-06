@@ -10,6 +10,8 @@ import cohort_65.java.forumservice.post.model.Comment;
 import cohort_65.java.forumservice.post.model.Post;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.Set;
@@ -24,6 +26,9 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public PostDto addNewPost(NewPostDto newPostDto, String author) {
+        if (!author.equals(SecurityContextHolder.getContext().getAuthentication().getName())) {
+            throw new AccessDeniedException("You can only create posts as yourself");
+        }
         Post post = new Post(newPostDto.getTitle(),
                 newPostDto.getContent(), author, newPostDto.getTags());
         post = postRepository.save(post);

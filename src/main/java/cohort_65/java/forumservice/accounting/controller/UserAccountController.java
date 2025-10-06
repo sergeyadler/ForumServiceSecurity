@@ -1,10 +1,12 @@
 package cohort_65.java.forumservice.accounting.controller;
 
+import cohort_65.java.forumservice.accounting.dto.PasswordUpdateDto;
 import cohort_65.java.forumservice.accounting.dto.UserDto;
 import cohort_65.java.forumservice.accounting.dto.UserRegisterDto;
 import cohort_65.java.forumservice.accounting.dto.UserUpdateDto;
 import cohort_65.java.forumservice.accounting.service.UserAccountService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -27,30 +29,44 @@ public class UserAccountController {
     }
 
     @DeleteMapping("/user/{login}")
+    @PreAuthorize("#login == authentication.name or hasRole('ADMIN')")
+
     public UserDto removeUserByLogin(@PathVariable String login) {
         return userAccountService.removeUserByLogin(login);
     }
 
     @PutMapping("/user/{login}")
+    @PreAuthorize("#login == authentication.name")
     public UserDto updateUserByLogin(@PathVariable String login,
                                      @RequestBody UserUpdateDto userUpdateDto) {
         return userAccountService.updateUserByLogin(login, userUpdateDto);
     }
 
     @PutMapping("/user/{login}/role/{role}")
+    @PreAuthorize("hasRole('ADMIN')")
     public UserDto addRoleForUser(@PathVariable String login,
                                      @PathVariable String role) {
         return userAccountService.changeRoleForUser(login, role,true);
     }
 
     @DeleteMapping("/user/{login}/role/{role}")
+    @PreAuthorize("hasRole('ADMIN')")
     public UserDto removeRoleForUser(@PathVariable String login,
                                   @PathVariable String role) {
         return userAccountService.changeRoleForUser(login, role,false);
     }
 
     @PostMapping("/login")
+    @PreAuthorize("isAuthenticated()")
     public UserDto login(Principal principal) {
         return userAccountService.getUserByLogin(principal.getName());
+    }
+
+
+    @PutMapping("/password")
+    @PreAuthorize("isAuthenticated()") // владелец = текущий principal
+    public UserDto updatePassword(@RequestBody PasswordUpdateDto passwordDto,
+                                  Principal principal) {
+        return userAccountService.updatePassword(principal.getName(), passwordDto);
     }
 }
