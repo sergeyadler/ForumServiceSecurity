@@ -18,4 +18,5 @@ public interface UserAccountService {
 
     UserDto updatePassword(String login, PasswordUpdateDto passwordUpdateDto);
 
+    void changePassword(String name, String newPassword);
 }

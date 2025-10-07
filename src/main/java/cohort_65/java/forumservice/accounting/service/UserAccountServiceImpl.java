@@ -99,4 +99,13 @@ public class UserAccountServiceImpl implements UserAccountService {
 
         return modelMapper.map(user, UserDto.class);
     }
+
+    @Override
+    public void changePassword(String name, String newPassword) {
+        UserAccount user = userAccountRepository.findById(name)
+                .orElseThrow(UserNotFoundException::new);
+        String password = passwordEncoder.encode(newPassword);
+        user.setPassword(password);
+        userAccountRepository.save(user);
+    }
 }

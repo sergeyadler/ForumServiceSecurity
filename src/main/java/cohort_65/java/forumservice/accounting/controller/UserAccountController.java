@@ -6,6 +6,7 @@ import cohort_65.java.forumservice.accounting.dto.UserRegisterDto;
 import cohort_65.java.forumservice.accounting.dto.UserUpdateDto;
 import cohort_65.java.forumservice.accounting.service.UserAccountService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -63,10 +64,17 @@ public class UserAccountController {
     }
 
 
+//    @PutMapping("/password")
+//    @PreAuthorize("isAuthenticated()") // владелец = текущий principal
+//    public UserDto updatePassword(@RequestBody PasswordUpdateDto passwordDto,
+//                                  Principal principal) {
+//        return userAccountService.updatePassword(principal.getName(), passwordDto);
+//    }
+
     @PutMapping("/password")
-    @PreAuthorize("isAuthenticated()") // владелец = текущий principal
-    public UserDto updatePassword(@RequestBody PasswordUpdateDto passwordDto,
-                                  Principal principal) {
-        return userAccountService.updatePassword(principal.getName(), passwordDto);
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void updatePassword(Principal principal, @RequestHeader("X-Password") String newPassword) {
+        userAccountService.changePassword(principal.getName(), newPassword);
     }
+
 }
