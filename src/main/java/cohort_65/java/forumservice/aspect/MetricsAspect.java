@@ -40,7 +40,7 @@ public class MetricsAspect {
 
             System.out.println("Time: " + LocalDateTime.now() + " [METRICS] " + methodName + " execution time: " + ms + "ms");
 
-            // запись метрик в Redis (не ломаем выполнение, если Redis недоступен)
+            // запись метрик в Redis
             tryWriteToRedis(hashKey, methodName, ms, null);
             return result;
 
@@ -66,14 +66,14 @@ public class MetricsAspect {
             }
             redis.expire(hashKey, 7, TimeUnit.DAYS);
 
-            // 2) «сырое» событие (stream)
+
             Map<String, String> event = new HashMap<>();
             event.put("method", method);
             event.put("ms", Long.toString(ms));
             event.put("ok", ex == null ? "1" : "0");
             if (ex != null) event.put("exception", ex.getClass().getSimpleName());
             redis.opsForStream().add("metrics:calls", event);
-            // 3) топ методов по среднему времени (ZSET)
+
             double avg = newCount > 0
                     ? newTotal.doubleValue() / newCount.doubleValue()
                     : ms;
