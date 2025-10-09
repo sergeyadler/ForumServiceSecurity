@@ -1,1 +1,21 @@
-docker run -p 8080:8080 -e MONGODB_URI="mongodb+srv://andreyshahnovichtelran_db_user:CooSPFpkSSZ8sOHg@cluster0.vo4agzi.mongodb.net/forumDB?retryWrites\=true&w\=majority&appName\=Cluster0" forum-service:0.1
+docker build -t forumservice:1.0 -t forumservice:latest .
+docker run -p 8080:8080 -e MONGODB_URI="mongodb+srv://sergeyorlovbewerbung_db_user:sUze1Ilu56LB2lZC@studentservice.vgfmbq7.mongodb.net/forumDB?retryWrites=true&w=majority&appName=StudentService" forumservice:1.0
+
+
+
+docker run -p 8080:8080
+  -e MONGODB_URI="mongodb+srv://sergeyorlovbewerbung_db_user:sUze1Ilu56LB2lZC@studentservice.vgfmbq7.mongodb.net/forumDB?retryWrites=true&w=majority&appName=StudentService" forumservice:1.0
+  -e REDIS_URL=redis://default:RCS0TXpNpS4Y6RuxKRGlIVAT8WfZlFEb@redis-13762.crce198.eu-central-1-3.ec2.redns.redis-cloud.com:13762
+  sergeyadler/forumservice:latest
+
+
+
+
+
+docker tag forumservice sergeyadler/forumservice:latest
+
+
+
+
+
+  docker run -p 8080:8080 -e MONGODB_URI="mongodb+srv://sergeyorlovbewerbung_db_user:sUze1Ilu56LB2lZC@studentservice.vgfmbq7.mongodb.net/forumDB?retryWrites=true&w=majority&appName=Studentвщслук дщпштService" -e REDIS_URL="redis://default:RCS0TXpNpS4Y6RuxKRGlIVAT8WfZlFEb@redis-13762.crce198.eu-central-1-3.ec2.redns.redis-cloud.com:13762" sergeyadler/forumservice:latest

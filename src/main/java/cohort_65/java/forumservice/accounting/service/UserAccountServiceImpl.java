@@ -45,14 +45,14 @@ public class UserAccountServiceImpl implements UserAccountService {
     @Override
     public UserDto getUserByLogin(String login) {
         UserAccount userAccount = userAccountRepository.findById(login)
-                .orElseThrow(UserNotFoundException::new);
+                .orElseThrow(() -> new UserNotFoundException(login));
         return modelMapper.map(userAccount, UserDto.class);
     }
 
     @Override
     public UserDto removeUserByLogin(String login) {
         UserAccount userAccount = userAccountRepository.findById(login)
-                .orElseThrow(UserNotFoundException::new);
+                .orElseThrow(() -> new UserNotFoundException(login));
         userAccountRepository.delete(userAccount);
         return modelMapper.map(userAccount, UserDto.class);
     }
@@ -60,7 +60,7 @@ public class UserAccountServiceImpl implements UserAccountService {
     @Override
     public UserDto updateUserByLogin(String login, UserUpdateDto userUpdateDto) {
         UserAccount userAccount = userAccountRepository.findById(login)
-                .orElseThrow(UserNotFoundException::new);
+                .orElseThrow(() -> new UserNotFoundException(login));
         if (userUpdateDto.getLastName() != null) {
             userAccount.setLastName(userUpdateDto.getLastName());
         }
@@ -74,7 +74,7 @@ public class UserAccountServiceImpl implements UserAccountService {
     @Override
     public UserDto changeRoleForUser(String login, String role, boolean isAddRole) {
         UserAccount userAccount = userAccountRepository.findById(login)
-                .orElseThrow(UserNotFoundException::new);
+                .orElseThrow(() -> new UserNotFoundException(login));
         boolean res = isAddRole ? userAccount.addRole(role) : userAccount.removeRole(role);
         if (res) userAccount = userAccountRepository.save(userAccount);
         return modelMapper.map(userAccount, UserDto.class);
@@ -83,7 +83,7 @@ public class UserAccountServiceImpl implements UserAccountService {
     @Override
     public UserDto updatePassword(String login, PasswordUpdateDto passwordUpdateDto) {
         UserAccount user = userAccountRepository.findById(login)
-                .orElseThrow(UserNotFoundException::new);
+                .orElseThrow(() -> new UserNotFoundException(login));
 
         // Проверяем текущий пароль
         if (passwordUpdateDto.getCurrentPassword() == null || passwordUpdateDto.getNewPassword() == null) {
@@ -103,7 +103,7 @@ public class UserAccountServiceImpl implements UserAccountService {
     @Override
     public void changePassword(String name, String newPassword) {
         UserAccount user = userAccountRepository.findById(name)
-                .orElseThrow(UserNotFoundException::new);
+                .orElseThrow(() -> new UserNotFoundException(name));
         String password = passwordEncoder.encode(newPassword);
         user.setPassword(password);
         userAccountRepository.save(user);

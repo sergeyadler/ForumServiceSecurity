@@ -1,6 +1,8 @@
 package cohort_65.java.forumservice.exceptionHandler;
 
 import cohort_65.java.forumservice.accounting.dto.exception.UserExistsException;
+import cohort_65.java.forumservice.accounting.dto.exception.UserNotFoundException;
+import cohort_65.java.forumservice.post.dto.exception.PostNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.method.MethodValidationException;
@@ -35,4 +37,16 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Map<String, String>> handleUserExistsException(UserExistsException e) {
         return new ResponseEntity<>(Map.of("error",e.getMessage()+" "), HttpStatus.CONFLICT);
     }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleUserNotFoundException(UserNotFoundException e) {
+        return new ResponseEntity<>(Map.of("error",e.getMessage()+" "), HttpStatus.NOT_FOUND);
+    }
+
+
+    @ExceptionHandler(PostNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleUserExistsException(PostNotFoundException e) {
+        return new ResponseEntity<>(Map.of("error",e.getMessage()+" "), HttpStatus.NOT_FOUND);
+    }
 }
+
