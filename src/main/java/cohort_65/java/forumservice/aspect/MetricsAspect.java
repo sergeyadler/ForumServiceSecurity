@@ -1,8 +1,11 @@
 package cohort_65.java.forumservice.aspect;
 
+import cohort_65.java.forumservice.accounting.dto.UserRegisterDto;
+import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
 import org.springframework.data.redis.core.HashOperations;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
@@ -11,9 +14,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Aspect
 @Component
@@ -26,6 +27,8 @@ public class MetricsAspect {
     public MetricsAspect(StringRedisTemplate redis) {
         this.redis = redis;
     }
+
+
 
     @Around("execution(* cohort_65.java.forumservice.*.service.*.*(..))")
     public Object trackMetrics(ProceedingJoinPoint joinPoint) throws Throwable {
@@ -51,6 +54,7 @@ public class MetricsAspect {
             throw ex;
         }
     }
+
 
     private void tryWriteToRedis(String hashKey, String method, long ms, Exception ex) {
         try {
@@ -82,6 +86,18 @@ public class MetricsAspect {
         } catch (Exception ignored) {
         }
     }
+//    @Before("execution(* cohort_65.java.forumservice.accounting.service.UserAccountServiceImpl.register(..))")
+//    public void validateArgsForRegister(JoinPoint joinPoint) throws Throwable {
+//        Object[] args = joinPoint.getArgs();
+//        UserRegisterDto userRegisterDto = (UserRegisterDto) args[0];
+//        if(userRegisterDto.getPassword().length() < 6){
+//            throw new Exception("Password length should be at least 6 characters");
+//        }
+//        if(!userRegisterDto.getPassword().contains("!") ){
+//            throw new Exception("Password contains only letters");
+//        }
+//        System.out.println("[VALIDATION] Passed validation for register");
+//    }
 
 
 }
